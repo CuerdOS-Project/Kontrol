@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+
+  <vendor>CuerdOS</vendor>
+  <vendor_url>https://cuerdos.org</vendor_url>
+  <icon_name>kontrol</icon_name>
+
+  <action id="org.cuerdos.kontrol.run">
+    <description>Ejecutar una acción administrativa de Kontrol</description>
+    <description xml:lang="en">Run a Kontrol administration action</description>
+    <description xml:lang="pt">Executar uma ação administrativa do Kontrol</description>
+
+    <message>Kontrol necesita privilegios de administrador para aplicar este cambio</message>
+    <message xml:lang="en">Kontrol needs administrator privileges to apply this change</message>
+    <message xml:lang="pt">O Kontrol precisa de privilégios de administrador para aplicar esta alteração</message>
+
+    <icon_name>kontrol</icon_name>
+
+    <defaults>
+      <!-- auth_admin_keep: una vez autenticado en una sesión activa, no se
+           vuelve a pedir la contraseña para nuevas acciones de Kontrol
+           durante la ventana de "recordar" de polkit (por defecto unos
+           minutos), igual que hace `sudo` con su caché de timestamp.
+           Sesiones inactivas / remotas siguen exigiendo autenticación
+           siempre, por seguridad. -->
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+
+    <!-- Asocia esta acción (y su auth_admin_keep) exclusivamente a este
+         helper. pkexec solo aplicará esta acción si se invoca EXACTAMENTE
+         esta ruta; para cualquier otro programa seguirá usando la acción
+         genérica de pkexec (sin caché). El helper en sí no hace nada
+         especial: solo re-ejecuta el comando recibido. -->
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/kontrol/kontrol-pkexec-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+
+</policyconfig>
