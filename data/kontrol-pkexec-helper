@@ -1,0 +1,14 @@
+#!/bin/sh
+# kontrol-pkexec-helper
+# ------------------------------------------------------------------------
+# Se instala en /usr/lib/kontrol/kontrol-pkexec-helper. Existe únicamente para
+# que polkit pueda asociarle la acción org.cuerdos.kontrol.run (ver
+# org.cuerdos.kontrol.policy), con "auth_admin_keep" en lugar de la acción
+# genérica de pkexec, que pide la contraseña en cada llamada.
+#
+# Kontrol lo invoca siempre como:
+#   pkexec /usr/lib/kontrol/kontrol-pkexec-helper <comando> [args...]
+#
+# El script no añade ni quita privilegios: re-ejecuta el comando recibido
+# ya como root (pkexec elevó el proceso antes de llegar aquí).
+exec "$@"
